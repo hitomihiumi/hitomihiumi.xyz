@@ -20,7 +20,6 @@ export default function Home() {
   const [data, setData] = React.useState<User>();
   const [presence, setPresence] = React.useState<IPresence>();
 
-
   useEffect(() => {
     const cacheKey = "user-991777093312585808";
     const cached = localStorage.getItem(cacheKey);
