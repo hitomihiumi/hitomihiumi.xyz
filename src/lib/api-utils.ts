@@ -53,23 +53,15 @@ export function getFlags(flags: UserFlagsString[]) {
 export function getSize(size: number) {
     switch (size) {
         case 16:
-            return 16;
         case 32:
-            return 32;
         case 64:
-            return 64;
         case 128:
-            return 128;
         case 256:
-            return 256;
         case 512:
-            return 512;
         case 1024:
-            return 1024;
         case 2048:
-            return 2048;
         case 4096:
-            return 4096;
+            return size;
         default:
             return 4096;
     }
@@ -129,10 +121,11 @@ export async function extendProfile(response: SteamUsers): Promise<ExtendedSteam
 
             let profile: ExtendedSteamProfile = {
                 ...player,
-                background: $('.profile_background_image').children('video').attr('poster') || $('.profile_animated_background').children('video').attr('poster') || null,
+                background: $('.profile_background_image').children('video').attr('poster') || $('.profile_animated_background').children('video').children('source').attr('src') || null,
+                isBackgrounAnimated: $('.profile_animated_background').length > 0,
                 frame: $('.profile_avatar_frame').children('picture').children('img').attr('src') || null,
                 level: parseInt($('.friendPlayerLevelNum').first().text()) || 0,
-                avatarfull: $('.playerAvatarAutoSizeInner').children('img').attr('src') || player.avatarfull,
+                avatarfull: $('.playerAvatarAutoSizeInner').children('picture').children('img').attr('srcset') || player.avatarfull,
                 badge: {
                     icon: $('.badge_icon.small').attr('src') || undefined,
                     name: $('.favorite_badge_description').children('.name.ellipsis').text() || undefined
@@ -144,6 +137,7 @@ export async function extendProfile(response: SteamUsers): Promise<ExtendedSteam
              let profile: ExtendedSteamProfile = {
                 ...player,
                 background: null,
+                isBackgrounAnimated: false,
                 frame: null,
                 level: 0,
                 badge: {}

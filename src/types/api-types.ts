@@ -75,6 +75,7 @@ export interface ExtendedSteamUsers {
 
 export interface ExtendedSteamProfile extends SteamProfile {
     background: string | null;
+    isBackgrounAnimated: boolean;
     frame: string | null;
     level: number;
     badge: {
