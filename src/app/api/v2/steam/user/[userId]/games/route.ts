@@ -1,15 +1,14 @@
-import { NextResponse } from 'next/server';
-import { processResponse } from '@/lib/api-utils';
+import { NextResponse } from "next/server";
+import { processResponse } from "@/lib/api-utils";
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ userId: string }> }
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const userId = (await params).userId;
   try {
-    let data = await fetch(`http://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${process.env.STEAM_API_KEY}&steamid=${userId}&format=json`);
+    let data = await fetch(
+      `http://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${process.env.STEAM_API_KEY}&steamid=${userId}&format=json`,
+    );
     if (!data.ok) {
-        throw new Error(`Steam API error: ${data.status} ${data.statusText}`);
+      throw new Error(`Steam API error: ${data.status} ${data.statusText}`);
     }
     let games = await data.json();
 
@@ -19,4 +18,3 @@ export async function GET(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
-

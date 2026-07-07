@@ -1,15 +1,14 @@
-import { NextResponse } from 'next/server';
-import { extendProfile } from '@/lib/api-utils';
+import { NextResponse } from "next/server";
+import { extendProfile } from "@/lib/api-utils";
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ userId: string }> }
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const userId = (await params).userId;
   try {
-    let data = await fetch(`https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=${process.env.STEAM_API_KEY}&steamids=${userId}&format=json`);
+    let data = await fetch(
+      `https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=${process.env.STEAM_API_KEY}&steamids=${userId}&format=json`,
+    );
     if (!data.ok) {
-        throw new Error(`Steam API error: ${data.status} ${data.statusText}`);
+      throw new Error(`Steam API error: ${data.status} ${data.statusText}`);
     }
     let user = await data.json();
 
@@ -19,4 +18,3 @@ export async function GET(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
-

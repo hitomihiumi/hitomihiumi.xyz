@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, ActivityType, PresenceUpdateStatus } from 'discord.js';
+import { Client, GatewayIntentBits, ActivityType, PresenceUpdateStatus } from "discord.js";
 
 const globalForDiscord = global as unknown as { discordClient: Client };
 
@@ -23,9 +23,8 @@ export const discordClient =
     },
   });
 
-if (process.env.NODE_ENV !== 'production') globalForDiscord.discordClient = discordClient;
+if (process.env.NODE_ENV !== "production") globalForDiscord.discordClient = discordClient;
 
 if (!discordClient.isReady()) {
-    discordClient.login(process.env.TOKEN).catch(console.error);
+  discordClient.login(process.env.TOKEN).catch(console.error);
 }
-

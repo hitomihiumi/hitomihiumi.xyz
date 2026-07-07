@@ -5,7 +5,7 @@ import React, { forwardRef } from "react";
 import { Skeleton, Icon, Text, StatusIndicator, Flex, Media, Spinner } from "@once-ui-system/core";
 import styles from "./GameCard.module.scss";
 import { ExtendedSteamGame } from "@/types/types";
-import { minutesToHours } from "@/utils/utils";
+import { minutesToHours } from "@/utils/formatDate";
 
 interface GameCardProps extends React.ComponentProps<typeof Flex> {
   size?: "xs" | "s" | "m" | "l" | "xl";

@@ -4,7 +4,7 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 
-import { baseURL, meta, fonts, effects, style, dataStyle } from "@/resources/once-ui.config";
+import { baseURL, meta, fonts, style, dataStyle } from "@/resources/once-ui.config";
 import {
   Meta,
   Schema,
@@ -128,41 +128,26 @@ export default function RootLayout({
           <Background
             position="absolute"
             mask={{
-              x: effects.mask.x,
-              y: effects.mask.y,
-              radius: effects.mask.radius,
-              cursor: effects.mask.cursor,
-            }}
-            gradient={{
-              display: effects.gradient.display,
-              opacity: effects.gradient.opacity as opacity,
-              x: effects.gradient.x,
-              y: effects.gradient.y,
-              width: effects.gradient.width,
-              height: effects.gradient.height,
-              tilt: effects.gradient.tilt,
-              colorStart: effects.gradient.colorStart,
-              colorEnd: effects.gradient.colorEnd,
+              x: 20,
+              y: 80,
             }}
             dots={{
-              display: effects.dots.display,
-              opacity: effects.dots.opacity as opacity,
-              size: effects.dots.size as SpacingToken,
-              color: effects.dots.color,
+              display: true,
+              size: "12",
+              opacity: 70,
             }}
-            grid={{
-              display: effects.grid.display,
-              opacity: effects.grid.opacity as opacity,
-              color: effects.grid.color,
-              width: effects.grid.width,
-              height: effects.grid.height,
+          />
+          <Background
+            position="absolute"
+            mask={{
+              x: 80,
+              y: 20,
             }}
-            lines={{
-              display: effects.lines.display,
-              opacity: effects.lines.opacity as opacity,
-              size: effects.lines.size as SpacingToken,
-              thickness: effects.lines.thickness,
-              color: effects.lines.color,
+            dots={{
+              display: true,
+              size: "12",
+              opacity: 70,
+              color: "scheme-accent-500",
             }}
           />
           <WeatherFx

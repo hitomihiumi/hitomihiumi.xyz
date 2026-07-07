@@ -2,7 +2,7 @@
 
 import React, { forwardRef } from "react";
 import classNames from "classnames";
-import { Flex, Media, RevealFx, Text } from "@once-ui-system/core";
+import { Flex, RevealFx, Text, Media } from "@once-ui-system/core";
 import { ExtendedSteamProfile } from "@/types/types";
 import { AvatarWFrame, BlurFlex } from "@/components/components";
 
@@ -53,7 +53,7 @@ const SteamProfile = forwardRef<
               size={"xl"}
               src={profileData ? profileData.avatarfull : ""}
               frame={profileData ? profileData.frame : ""}
-              radius={'xl'}
+              radius={"xl"}
             />
             <Flex fillHeight gap="12" direction={"column"} horizontal={"start"}>
               <Flex direction={"column"}>

@@ -36,7 +36,7 @@ const fonts = {
   code: code,
 };
 
-const style= {
+const style = {
   theme: "dark",
   brand: "red",
   accent: "custom",
@@ -63,53 +63,13 @@ const dataStyle = {
   },
 };
 
-const effects = {
-  mask: {
-    cursor: false,
-    x: 0,
-    y: 0,
-    radius: 100,
-  },
-  gradient: {
-    display: false,
-    x: 0,
-    y: 0,
-    width: 100,
-    height: 100,
-    tilt: 0,
-    colorStart: "scheme-accent-500",
-    colorEnd: "static-transparent",
-    opacity: 60,
-  },
-  dots: {
-    display: false,
-    size: "2",
-    color: "brand-on-background-weak",
-    opacity: 40,
-  },
-  lines: {
-    display: false,
-    color: "neutral-alpha-weak",
-    opacity: 100,
-    thickness: 1,
-    angle: 45,
-    size: "8",
-  },
-  grid: {
-    display: true,
-    color: "scheme-accent-500",
-    opacity: 70,
-    width: "1rem",
-    height: "1rem",
-  },
-};
-
 // metadata for pages
 const meta = {
   home: {
     path: "/",
     title: "Hitomi Hiumi",
-    description: "Hi, my name is Hitomi Hiumi — that's my pseudonym. I am a student, developer, and animator. And this is my small website.",
+    description:
+      "Hi, my name is Hitomi Hiumi — that's my pseudonym. I am a student, developer, and animator. And this is my small website.",
     image: "/images/og/hiumi.jpg",
     canonical: "https://hitomihiumi.xyz",
     robots: "index,follow",
@@ -128,9 +88,10 @@ const schema = {
 
 const routes = {
   "/": true,
-    "/amelia": true,
+  "/amelia": true,
+  "/projects": true,
   "/gallery": true,
   "/steam": true,
 };
 
-export { baseURL, fonts, style, meta, schema, effects, dataStyle, routes };
+export { baseURL, fonts, style, meta, schema, dataStyle, routes };

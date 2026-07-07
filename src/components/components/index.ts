@@ -7,3 +7,6 @@ export * from "./Presence";
 export * from "./ProjectCard";
 export * from "./Footer";
 export * from "./SteamProfile";
+export * from "./Birthday";
+export * from "./mdx";
+export * from "./ScrollToHash";

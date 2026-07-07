@@ -1,16 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ appId: string }> }
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ appId: string }> }) {
   const appId = (await params).appId;
   try {
     let data = await fetch(`https://www.steamgriddb.com/api/v2/icons/steam/${appId}`, {
-        headers: {
-            Authorization: `Bearer ${process.env.STEAM_GRID_API_KEY}`
-        }
-    })
+      headers: {
+        Authorization: `Bearer ${process.env.STEAM_GRID_API_KEY}`,
+      },
+    });
 
     let grid = await data.json();
 
@@ -20,4 +17,3 @@ export async function GET(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
-
