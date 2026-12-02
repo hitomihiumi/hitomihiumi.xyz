@@ -110,8 +110,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
           // @ts-ignore
           if (user.bannerURL({ size: 4096 })) data.bannerURL = user.bannerURL({ size: 4096 });
           // @ts-ignore
-          if (user.avatarDecorationURL({ size: 4096 }))
-            data.avatarDecorationURL = user.avatarDecorationURL({ size: 4096 });
+          if (user.avatarDecorationURL({ size: 4096 })) data.avatarDecorationURL = user.avatarDecorationURL({ size: 4096 });
 
           return NextResponse.json(data);
         default:
