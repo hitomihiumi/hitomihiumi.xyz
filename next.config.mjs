@@ -7,6 +7,7 @@ const withMDX = mdx({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["@once-ui-system/core", "next-mdx-remote"],
   serverExternalPackages: ["discord.js", "zlib-sync", "bufferutil", "utf-8-validate"],

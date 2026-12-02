@@ -20,7 +20,7 @@ import { Metadata } from "next";
 import { Projects } from "@/components/components/Projects";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "projects", "store"]);
+  const posts = getPosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -36,7 +36,7 @@ export async function generateMetadata({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const posts = getPosts(["src", "app", "projects", "store"]);
+  const posts = getPosts();
   let post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
@@ -60,7 +60,7 @@ export default async function Project({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "projects", "store"]).find((post) => post.slug === slugPath);
+  let post = getPosts().find((post) => post.slug === slugPath);
 
   if (!post) {
     notFound();
