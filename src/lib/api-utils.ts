@@ -96,8 +96,7 @@ export async function getAllUserData(client: Client, user: User) {
   // @ts-ignore
   if (user.bannerURL({ size: 4096 })) data.bannerURL = user.bannerURL({ size: 4096 });
   // @ts-ignore
-  if (user.avatarDecorationURL({ size: 4096 }))
-    data.avatarDecorationURL = user.avatarDecorationURL({ size: 4096 });
+  if (user.avatarDecorationURL({ size: 4096 })) data.avatarDecorationURL = user.avatarDecorationURL({ size: 4096 });
 
   try {
     if (process.env.BASE_GUILD) {
@@ -116,9 +115,9 @@ export async function getAllUserData(client: Client, user: User) {
 
 export function excludeGame(response: SteamResponse): SteamResponse {
   if (process.env.EXCLUDED_GAMES) {
-    // @ts-ignore
     response.response.games = response.response.games.filter(
       (game) =>
+        // @ts-ignore
         !process.env.EXCLUDED_GAMES.split(",")
           .map((value) => Number(value))
           .includes(game.appid),
