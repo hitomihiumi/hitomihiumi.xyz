@@ -25,6 +25,6 @@ export const discordClient =
 
 if (process.env.NODE_ENV !== "production") globalForDiscord.discordClient = discordClient;
 
-if (!discordClient.isReady()) {
+if (!discordClient.isReady() && process.env.TOKEN) {
   discordClient.login(process.env.TOKEN).catch(console.error);
 }
