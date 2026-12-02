@@ -119,7 +119,7 @@ export default function Home() {
                   student, developer, and animator. This is my small website. I write all kinds of
                   libraries, such as{" "}
                   <SmartLink
-                    href={"https://github.com/NMMTY/LazyCanvas/tree/main/packages/lazycanvas"}
+                    href={"https://github.com/NMMTY/LazyCanvas"}
                     target={"_blank"}
                   >
                     LazyCanvas
