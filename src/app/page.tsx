@@ -42,19 +42,21 @@ export default function Home() {
 
     if (cached) {
       const { timestamp, data } = JSON.parse(cached);
-      if (now - timestamp < 5_000) {
+      if (now - timestamp < 5_000 && Array.isArray(data?.activities)) {
         setPresence(data);
         return;
       }
     }
 
-    fetch("api/v1/users/991777093312585808?content=presence")
-      .then((res) => res.json() as Promise<IPresence>)
+    fetch("/api/v1/users/991777093312585808?content=presence")
+      .then((res) => (res.ok ? (res.json() as Promise<IPresence>) : null))
       .then((res) => {
-        let data = res;
-        setPresence(data);
-        localStorage.setItem(cacheKey, JSON.stringify({ timestamp: now, data: data }));
-      });
+        // API returns { error } (404/500) when presence isn't available — don't treat it as presence
+        if (!res || !Array.isArray(res.activities)) return;
+        setPresence(res);
+        localStorage.setItem(cacheKey, JSON.stringify({ timestamp: now, data: res }));
+      })
+      .catch(() => {});
   }, []);
 
   return (
@@ -138,7 +140,7 @@ export default function Home() {
           </Flex>
         </RevealFx>
         <RevealFx trigger={Boolean(presence)} delay={0.6} translateY={1} horizontal={"center"}>
-          {presence && (
+          {presence?.activities && (
             <Carousel
               controls={false}
               items={presence.activities.map((activity, index) => {
