@@ -71,8 +71,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
           try {
             if (process.env.BASE_GUILD) {
               const guild = await discordClient.guilds.fetch(process.env.BASE_GUILD);
-              const member = guild.members.cache.get(user.id);
-              if (member) {
+              // On serverless (Vercel) the gateway cache is empty after a cold start,
+              // so request the member with presences explicitly instead of relying on the cache.
+              const member =
+                guild.members.cache.get(user.id) ??
+                (await guild.members.fetch({ user: user.id, withPresences: true, force: true }));
+              if (member?.presence) {
                 let { status, activities, clientStatus } = member.presence as Presence;
                 return NextResponse.json({ status, activities, clientStatus });
               } else {
