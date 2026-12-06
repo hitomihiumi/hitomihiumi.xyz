@@ -44,7 +44,7 @@ export default function Page() {
   }, []);
 
   useEffect(() => {
-    const cacheKey = "steam-76561198904028626";
+    const cacheKey = "steam-v2-76561198904028626";
     const cached = localStorage.getItem(cacheKey);
     const now = Date.now();
 
