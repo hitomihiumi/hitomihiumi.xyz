@@ -127,6 +127,59 @@ export function excludeGame(response: SteamResponse): SteamResponse {
   return response;
 }
 
+const STEAM_ASSETS = "https://shared.cloudflare.steamstatic.com/community_assets/images/";
+
+function steamAsset(path?: string | null): string | null {
+  if (!path) return null;
+  return path.startsWith("http") ? path : STEAM_ASSETS + path;
+}
+
+async function steamApi(path: string, steamid: string): Promise<any | null> {
+  try {
+    const res = await fetch(
+      `https://api.steampowered.com/${path}?key=${process.env.STEAM_API_KEY}&steamid=${steamid}`,
+      { cache: "no-store" },
+    );
+    if (!res.ok) return null;
+    return (await res.json())?.response ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// Scraping the profile page often fails from cloud IPs (Vercel), so it is only a fallback
+async function scrapeProfile(url: string) {
+  try {
+    const { data } = await axios.get(url, {
+      timeout: 5000,
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+    });
+    const $ = cheerio.load(data);
+    return {
+      background:
+        $(".profile_background_image").children("video").attr("poster") ||
+        $(".profile_animated_background").children("video").children("source").attr("src") ||
+        null,
+      isBackgrounAnimated: $(".profile_animated_background").length > 0,
+      frame: $(".profile_avatar_frame").children("picture").children("img").attr("src") || null,
+      level: parseInt($(".friendPlayerLevelNum").first().text()) || 0,
+      avatarfull:
+        $(".playerAvatarAutoSizeInner").children("picture").children("img").attr("srcset") ||
+        undefined,
+      badge: {
+        icon: $(".badge_icon.small").attr("src") || undefined,
+        name: $(".favorite_badge_description").children(".name.ellipsis").text() || undefined,
+      },
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
 export async function extendProfile(response: SteamUsers): Promise<ExtendedSteamUsers> {
   let newRes: ExtendedSteamUsers = {
     response: {
@@ -134,40 +187,44 @@ export async function extendProfile(response: SteamUsers): Promise<ExtendedSteam
     },
   };
   for (const player of response.response.players) {
-    try {
-      const { data } = await axios.get(player.profileurl);
-      const $ = cheerio.load(data);
+    const [levelRes, itemsRes] = await Promise.all([
+      steamApi("IPlayerService/GetSteamLevel/v1/", player.steamid),
+      steamApi("IPlayerService/GetProfileItemsEquipped/v1/", player.steamid),
+    ]);
 
-      let profile: ExtendedSteamProfile = {
-        ...player,
-        background:
-          $(".profile_background_image").children("video").attr("poster") ||
-          $(".profile_animated_background").children("video").children("source").attr("src") ||
-          null,
-        isBackgrounAnimated: $(".profile_animated_background").length > 0,
-        frame: $(".profile_avatar_frame").children("picture").children("img").attr("src") || null,
-        level: parseInt($(".friendPlayerLevelNum").first().text()) || 0,
-        avatarfull:
-          $(".playerAvatarAutoSizeInner").children("picture").children("img").attr("srcset") ||
-          player.avatarfull,
-        badge: {
-          icon: $(".badge_icon.small").attr("src") || undefined,
-          name: $(".favorite_badge_description").children(".name.ellipsis").text() || undefined,
-        },
-      };
-      newRes.response.players.push(profile);
-    } catch (e) {
-      // Fallback if scraping fails
-      let profile: ExtendedSteamProfile = {
-        ...player,
-        background: null,
-        isBackgrounAnimated: false,
-        frame: null,
-        level: 0,
-        badge: {},
-      };
-      newRes.response.players.push(profile);
+    let level: number = levelRes?.player_level ?? 0;
+    let frame = steamAsset(itemsRes?.avatar_frame?.image_large);
+    let background =
+      steamAsset(itemsRes?.profile_background?.image_large) ||
+      steamAsset(itemsRes?.profile_background?.movie_webm);
+    let isBackgrounAnimated = Boolean(itemsRes?.profile_background?.movie_webm);
+    let badge: { icon?: string; name?: string } = {};
+    let avatarfull = player.avatarfull;
+
+    // Fill whatever the API didn't give us from the profile page
+    if (!level || !frame || !background) {
+      const scraped = await scrapeProfile(player.profileurl);
+      if (scraped) {
+        level = level || scraped.level;
+        frame = frame || scraped.frame;
+        if (!background) {
+          background = scraped.background;
+          isBackgrounAnimated = scraped.isBackgrounAnimated;
+        }
+        avatarfull = scraped.avatarfull || avatarfull;
+        badge = scraped.badge;
+      }
     }
+
+    newRes.response.players.push({
+      ...player,
+      avatarfull,
+      background,
+      isBackgrounAnimated,
+      frame,
+      level,
+      badge,
+    } as ExtendedSteamProfile);
   }
 
   return newRes;

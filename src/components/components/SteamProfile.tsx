@@ -85,7 +85,7 @@ const SteamProfile = forwardRef<
                       </Text>
                     </Flex>
                   )}
-                  {profileData?.level && (
+                  {!!profileData?.level && (
                     <Flex fillWidth>
                       <Text variant={"body-strong-l"} className={styles.white}>
                         Level {profileData ? profileData.level : "0"}
