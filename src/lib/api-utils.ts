@@ -127,7 +127,7 @@ export function excludeGame(response: SteamResponse): SteamResponse {
   return response;
 }
 
-const STEAM_ASSETS = "https://shared.cloudflare.steamstatic.com/community_assets/images/";
+const STEAM_ASSETS = "https://shared.fastly.steamstatic.com/community_assets/images/";
 
 function steamAsset(path?: string | null): string | null {
   if (!path) return null;
